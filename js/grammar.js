@@ -73,7 +73,10 @@ if (verbMood === 'subj' && !SUBJUNCTIVE_TENSES.includes(verbTense)) verbTense = 
 let verbVoice = linkParam('voice') === 'pass' ? 'pass' : 'act';
 // Latin headword of the word last shown, so re-rendering keeps it selected.
 let currentWord = linkParam('word');
-// The chapters the Adjective Agreement exercise takes its nouns from, as the link writes them (ch=3-5,8 or ch=all).
+// The Adjective Agreement section has a practice screen (the student picks the adjective) and a challenge (a link with
+// challenge=1 opens it at its chapter picker). The challenge takes its nouns from the chapters in the link, as it writes
+// them (ch=3-5,8 or ch=all).
+let agreementChallenge = linkParam('challenge') === '1';
 let agreementChapters = linkParam('ch');
 
 // The verb synopsis (Level 2): one person and number of a verb in every mood, voice and tense the
@@ -345,6 +348,7 @@ function renderChartPicker() {
       chip.textContent = chart.label;
       chip.onclick = () => {
         activeChart = chart;
+        if (chart.kind === 'agreement') agreementChallenge = false;   // its chip opens the practice screen; the challenge is a button there
         renderChartPicker();
         renderChart();
       };
@@ -401,6 +405,7 @@ function syncLink() {
   const hasVoiceMenu = verb && activeChart.cat !== 'deponent' && !(activeChart.cat === 'irregular' && BOOK.id === 1);
   // A synopsis's picks, left out of the link when every one is picked.
   const syn = activeChart.kind === 'synopsis';
+  const challenging = activeChart.kind === 'agreement' && agreementChallenge;   // no adjective is picked there
   const picks = (list, options) => (!syn || list.length === options.length ? null : list.join(',') || 'none');
   updateLink({
     chart: activeChart.id,
@@ -411,8 +416,9 @@ function syncLink() {
     voices: picks(synopsis.voices, VOICES),
     tenses: picks(synopsis.tenses, TENSES),
     person: syn ? synopsis.person.replace(/^(sg|pl)(\d)$/, '$2$1') : null,
-    ch: activeChart.kind === 'agreement' ? agreementChapters : null,
-    word: currentWord ? currentWord.split(',')[0].trim() : null,
+    ch: challenging ? agreementChapters : null,
+    challenge: challenging ? 1 : null,
+    word: !challenging && currentWord ? currentWord.split(',')[0].trim() : null,
   });
 }
 
@@ -423,9 +429,11 @@ function renderAgreementExercise() {
     book: BOOK,
     vocab: BOOK_VOCAB,
     word: currentWord,
+    challenge: agreementChallenge,
     chapters: agreementChapters,
     onWord: word => { currentWord = word; syncLink(); },
     onChapters: text => { agreementChapters = text; syncLink(); },
+    onChallenge: on => { agreementChallenge = on; syncLink(); },
   });
 }
 

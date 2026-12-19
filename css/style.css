@@ -342,6 +342,12 @@ footer.site-footer {
 .agree-feedback.incorrect .agree-verdict { color: var(--bad); font-weight: 600; }
 .agree-verdict .latin { font-size: 1.25rem; color: var(--ink); }
 .agree-actions { text-align: center; margin-top: 14px; }
+.agree-actions button { margin: 4px; }
+.agree-offer { display: flex; flex-wrap: wrap; gap: 6px 14px; align-items: center; margin: 12px 0 16px; }
+.agree-offer .legend { margin: 0; flex: 1 1 260px; }
+.agree-adjective { margin-top: 10px; color: var(--ink-soft); }
+.agree-adj-form { font-size: 1.4rem; color: var(--maroon-dark); }
+.agree-leave { text-align: center; margin-top: 18px; }
 
 .stat-row { display: flex; gap: 20px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
 .stat { text-align: center; }

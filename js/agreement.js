@@ -134,6 +134,16 @@ export function makeQuestion(pool, adj, random = Math.random, avoid = null) {
   return question;
 }
 
+// One round of the challenge: an adjective chosen at random from the book's adjectives (never the one the last round
+// had, so every round has a new one), and a noun from the pool in a form that adjective has. `previous` is the last
+// round, { adj, question }, or null for the first.
+export function makeChallenge(pool, adjectives, random = Math.random, previous = null) {
+  const others = previous ? adjectives.filter(a => a !== previous.adj) : adjectives;
+  const choices = others.length ? others : adjectives;
+  const adj = choices[Math.floor(random() * choices.length)];
+  return { adj, question: makeQuestion(pool, adj, random, previous ? previous.question : null) };
+}
+
 // Every case and number the noun's form can be: puellae is genitive or dative singular, or nominative plural.
 export function readingsOf(question) {
   const out = [];
