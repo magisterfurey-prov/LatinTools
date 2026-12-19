@@ -1,16 +1,18 @@
 // The Adjective Agreement exercise on the Grammar Exercises page (the questions and marking are in agreement.js).
 //
-// The student picks an adjective from the book's vocabulary. A noun comes up in one of its forms, and the student
-// types the form of the adjective that agrees with it in gender, number and case. A right answer adds one to the
-// score and offers Next; a wrong answer ends the attempt, and Try again starts a new one at 0. The best score is
-// the high score.
+// The student picks an adjective from the book's vocabulary, and the chapters the nouns come from (as on the other
+// pages, none is picked at first). A noun comes up in one of its forms, and the student types the form of the
+// adjective that agrees with it in gender, number and case. A right answer adds one to the score and offers Next; a
+// wrong answer ends the attempt, and Try again starts a new one at 0. The best score is the high score, for the whole
+// book whichever chapters are picked.
 //
 // `tracker` is for the version with accounts: { load() -> { best, exp, cap }, record(score) -> the server's answer },
 // which keeps the high score and pays exp. Without one the high score is kept in this browser.
 import {
-  adjectivesOf, nounPool, makeQuestion, fits, checkAnswer, readingsOf, describeReadings, describeCells, describeGenders,
+  adjectivesOf, nounPool, nounChapters, makeQuestion, fits, checkAnswer, readingsOf, describeReadings, describeCells,
+  describeGenders,
 } from './agreement.js';
-import { insertAtCursor, sameLatin } from './util.js';
+import { insertAtCursor, sameLatin, parseChapterList, formatChapterList } from './util.js';
 
 const MACRONS = ['ā', 'ē', 'ī', 'ō', 'ū'];
 const HIGH_KEY = 'latin-agreement-high-v1';
@@ -45,16 +47,19 @@ function answerList(answers) {
   return [...answers].map(([form, cells]) => `<strong class="latin">${esc(form)}</strong> (${describeCells(cells)})`).join(' or ');
 }
 
-export async function renderAgreement(area, { book, vocab, word = null, onWord = () => {}, tracker = null }) {
+export async function renderAgreement(area, { book, vocab, word = null, chapters = null, onWord = () => {}, onChapters = () => {}, tracker = null }) {
   const adjectives = adjectivesOf(vocab);
-  const pool = nounPool(vocab);
-  if (!adjectives.length || !pool.length) {
+  const CHAPTERS = nounChapters(vocab);
+  if (!adjectives.length || !CHAPTERS.length) {
     area.innerHTML = '<h2>Adjective Agreement</h2><div class="empty-state">No vocabulary words fit this exercise yet.</div>';
     return;
   }
 
   const wordIndex = word ? adjectives.findIndex(a => a.entry.latin === word || sameLatin(a.entry.latin.split(',')[0], word.split(',')[0])) : -1;
   let adj = adjectives[Math.max(0, wordIndex)];
+  let selected = parseChapterList(chapters, CHAPTERS);   // the chapters the nouns come from (`chapters` is the link's text)
+  let pool = nounPool(vocab, selected);
+  let ready = false;            // the first noun has been asked (until then the high score may still be loading)
   let question = null;
   let score = 0;
   let high = tracker ? 0 : localHigh(book.id);
@@ -64,9 +69,12 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
 
   area.innerHTML = `
     <h2>Adjective Agreement</h2>
-    <p>A noun appears in one of its forms. Pick an adjective, then type the form of it that agrees with the noun in
-      gender, number, and case. Get it right and click Next for another noun; a wrong answer ends your attempt, and your
-      score starts again at 0. The noun is in the nominative, genitive, dative, accusative, or ablative.</p>
+    <p>A noun appears in one of its forms. Choose the chapters its nouns come from, pick an adjective, then type the form
+      of it that agrees with the noun in gender, number, and case. Get it right and click Next for another noun; a wrong
+      answer ends your attempt, and your score starts again at 0. The noun is in the nominative, genitive, dative,
+      accusative, or ablative.</p>
+    <div class="agree-label">Nouns from these chapters:</div>
+    <div class="chapter-picker" id="agreeChapters"></div>
     <div class="chart-toolbar">
       <label for="agreeAdj">Adjective:</label>
       <select id="agreeAdj"></select>
@@ -89,7 +97,7 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
     <div class="agree-feedback" id="agreeFeedback" aria-live="polite"></div>
     <div class="agree-actions" id="agreeActions"></div>
     <div class="legend">Macrons are optional, except where a macron is the only difference between two forms of the adjective
-      (bona / bonā), where it must be typed.</div>`;
+      (bona / bonā), where it must be typed. The high score is for the whole book, whichever chapters are picked.</div>`;
 
   const $ = id => area.querySelector('#' + id);
   const select = $('agreeAdj'), input = $('agreeInput'), checkBtn = $('agreeCheck'), feedback = $('agreeFeedback'), actions = $('agreeActions');
@@ -111,7 +119,37 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
     btn.disabled = true;
     $('agreeMacrons').appendChild(btn);
   });
+  onChapters(formatChapterList(selected, CHAPTERS));   // a link's chapters, tidied
   onWord(adj.entry.latin);
+
+  // The chapter chips, as on the Vocabulary and Translation pages: All, then one for each chapter.
+  function drawChapters() {
+    const picker = $('agreeChapters');
+    picker.innerHTML = '';
+    const chip = (label, isSelected, onclick) => {
+      const el = document.createElement('div');
+      el.className = 'chapter-chip' + (isSelected ? ' selected' : '');
+      el.textContent = label;
+      el.onclick = onclick;
+      picker.appendChild(el);
+    };
+    chip('All', selected.size === CHAPTERS.length, () => chooseChapters(selected.size === CHAPTERS.length ? new Set() : new Set(CHAPTERS)));
+    CHAPTERS.forEach(ch => chip(`Ch. ${ch}`, selected.has(ch), () => {
+      const next = new Set(selected);
+      if (next.has(ch)) next.delete(ch); else next.add(ch);
+      chooseChapters(next);
+    }));
+  }
+
+  // A noun already on the screen stays until it is answered (no re-rolling for an easier one); the next ones come from
+  // the new chapters. With no noun on the screen (none had been picked), the first one comes now.
+  function chooseChapters(next) {
+    selected = next;
+    pool = nounPool(vocab, selected);
+    onChapters(formatChapterList(selected, CHAPTERS));
+    drawChapters();
+    if (ready && !question) ask();
+  }
 
   function drawStats() {
     $('agreeScore').textContent = score;
@@ -122,6 +160,7 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
   // A new noun, and the box ready for the answer.
   function ask() {
     phase = 'asking';
+    if (!pool.length) { showNoChapters(); return; }
     question = makeQuestion(pool, adj, Math.random, question);
     $('agreeNoun').textContent = question.form;
     $('agreeEntry').textContent = `from ${entryLine(question.noun)}`;
@@ -135,6 +174,22 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
     actions.innerHTML = '';
     drawStats();
     input.focus();
+  }
+
+  // No chapter is picked, so there is no noun to ask about.
+  function showNoChapters() {
+    question = null;
+    $('agreeNoun').textContent = '';
+    $('agreeEntry').textContent = 'Pick at least one chapter above to get a noun.';
+    input.value = '';
+    input.disabled = true;
+    input.className = 'latin';
+    checkBtn.disabled = true;
+    area.querySelectorAll('#agreeMacrons button').forEach(b => { b.disabled = true; });
+    feedback.className = 'agree-feedback';
+    feedback.innerHTML = '';
+    actions.innerHTML = '';
+    drawStats();
   }
 
   // Tells the server about a new high score (with accounts), or keeps it in this browser.
@@ -246,5 +301,7 @@ export async function renderAgreement(area, { book, vocab, word = null, onWord =
     if (!alive()) return;
     if (info) { high = info.best; sent = info.best; expInfo = { exp: info.exp, cap: info.cap }; }
   }
+  drawChapters();
+  ready = true;
   ask();
 }

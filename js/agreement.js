@@ -92,14 +92,23 @@ export function adjectivesOf(vocab) {
 
 // ---------- The nouns ----------
 
-// The nouns a question can be built from: the ones the charts can decline, each once.
-export function nounPool(vocab) {
+// A noun the charts can decline (plural-only and irregular nouns are left out, as they are there).
+const usableNoun = v => v.pos === 'Noun' && nounCategory(v) && declineNoun(v);
+
+// The nouns a question can be built from, each once. `chapters` (a Set of chapter numbers, or null for every chapter)
+// limits them to the nouns the vocabulary lists in those chapters.
+export function nounPool(vocab, chapters = null) {
   const seen = new Set();
   return vocab.filter(v => {
-    if (v.pos !== 'Noun' || !nounCategory(v) || !declineNoun(v)) return false;
+    if (!usableNoun(v) || (chapters && !chapters.has(v.chapter))) return false;
     const key = `${v.latin}|${v.genitive}`;
     return !seen.has(key) && seen.add(key);
   });
+}
+
+// The chapters that have a noun to ask about, in order: the chapter chips the exercise offers.
+export function nounChapters(vocab) {
+  return [...new Set(vocab.filter(usableNoun).map(v => v.chapter))].sort((a, b) => a - b);
 }
 
 // ["M"], ["F"], ["N"], or both of ["M", "F"] for a noun the vocabulary gives as "m./f.".

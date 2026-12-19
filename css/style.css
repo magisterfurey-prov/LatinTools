@@ -329,6 +329,7 @@ footer.site-footer {
 .typed-feedback .latin { font-size: 1.15rem; color: var(--ink); }
 
 /* Adjective Agreement (Grammar Exercises): the score line, the noun, and the explanation of each answer */
+.agree-label { font-weight: 600; color: var(--maroon-dark); margin-top: 8px; }
 .agree-stats { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; margin: 6px 0 14px; color: var(--ink-soft); }
 .agree-stats strong { color: var(--maroon-dark); font-size: 1.15rem; }
 .agree-question { text-align: center; margin: 8px 0 18px; }

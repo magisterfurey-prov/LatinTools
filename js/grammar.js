@@ -73,6 +73,8 @@ if (verbMood === 'subj' && !SUBJUNCTIVE_TENSES.includes(verbTense)) verbTense = 
 let verbVoice = linkParam('voice') === 'pass' ? 'pass' : 'act';
 // Latin headword of the word last shown, so re-rendering keeps it selected.
 let currentWord = linkParam('word');
+// The chapters the Adjective Agreement exercise takes its nouns from, as the link writes them (ch=3-5,8 or ch=all).
+let agreementChapters = linkParam('ch');
 
 // The verb synopsis (Level 2): one person and number of a verb in every mood, voice and tense the
 // student picks before starting (all of them unless a link says otherwise):
@@ -409,6 +411,7 @@ function syncLink() {
     voices: picks(synopsis.voices, VOICES),
     tenses: picks(synopsis.tenses, TENSES),
     person: syn ? synopsis.person.replace(/^(sg|pl)(\d)$/, '$2$1') : null,
+    ch: activeChart.kind === 'agreement' ? agreementChapters : null,
     word: currentWord ? currentWord.split(',')[0].trim() : null,
   });
 }
@@ -420,7 +423,9 @@ function renderAgreementExercise() {
     book: BOOK,
     vocab: BOOK_VOCAB,
     word: currentWord,
+    chapters: agreementChapters,
     onWord: word => { currentWord = word; syncLink(); },
+    onChapters: text => { agreementChapters = text; syncLink(); },
   });
 }
 
