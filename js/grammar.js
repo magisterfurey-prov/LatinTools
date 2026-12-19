@@ -1,4 +1,4 @@
-import { BOOK, loadChartVocab, linkParam, updateLink } from './book.js';
+import { BOOK, loadVocab, loadChartVocab, linkParam, updateLink } from './book.js';
 import {
   declineNoun, nounCategory, declineAdjective, adjectiveCategory, declineComparative, comparisonOf,
   pronounCategory, declinePronoun, conjugateVerb, verbCategory, verbHasForms, isIrregularVerb,
@@ -6,8 +6,11 @@ import {
 } from './morphology.js';
 import { sameLatin, sameLatinRequireFinalMacron, insertAtCursor } from './util.js';
 import { translationsFor, isAcceptedTranslation, nounTranslationsFor, isAcceptedNounTranslation } from './english.js';
+import { renderAgreement } from './agreement-ui.js';
 
 const VOCAB = await loadChartVocab();
+// The Adjective Agreement exercise keeps the books apart: it uses only the book being studied.
+const BOOK_VOCAB = await loadVocab();
 
 const MACRONS = ['ā', 'ē', 'ī', 'ō', 'ū'];
 let lastFocusedInput = null;
@@ -35,6 +38,7 @@ const CHARTS = [
   { group: 'Adjectives', id: 'a-pron', label: 'Adjectives with -īus Genitive (ūnus, sōlus, tōtus…)', kind: 'adjective', cat: 'pronominal', books: [2] },
   { group: 'Adjectives', id: 'a-comp', label: 'Comparative Adjectives', kind: 'comparative', books: [2] },
   { group: 'Adjectives', id: 'a-degrees', label: 'Comparison of Adjectives & Adverbs', kind: 'comparison', books: [2] },
+  { group: 'Adjectives', id: 'a-agree', label: 'Adjective Agreement', kind: 'agreement' },
   { group: 'Pronouns', id: 'p-dem', label: BOOK.id === 1 ? 'Demonstrative & Relative Pronouns (is, hic, ille, quī)' : 'Demonstrative, Intensive & Relative Pronouns', kind: 'pronoun' },
   { group: 'Verbs', id: 'v-1st', label: '1st Conjugation Verbs', kind: 'verb', cat: '1st' },
   { group: 'Verbs', id: 'v-2nd', label: '2nd Conjugation Verbs', kind: 'verb', cat: '2nd' },
@@ -409,7 +413,19 @@ function syncLink() {
   });
 }
 
+// The Adjective Agreement exercise (see agreement-ui.js): a noun comes up and the student types the adjective's form
+// that agrees with it. It has its own screen instead of a chart.
+function renderAgreementExercise() {
+  renderAgreement(chartArea, {
+    book: BOOK,
+    vocab: BOOK_VOCAB,
+    word: currentWord,
+    onWord: word => { currentWord = word; syncLink(); },
+  });
+}
+
 function renderChart() {
+  if (activeChart.kind === 'agreement') return renderAgreementExercise();
   const words = wordsForChart(activeChart);
   if (words.length === 0) {
     const message = activeChart.kind === 'synopsis'

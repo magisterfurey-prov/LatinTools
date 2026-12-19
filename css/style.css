@@ -328,6 +328,20 @@ footer.site-footer {
 .typed-feedback.incorrect { color: var(--bad); }
 .typed-feedback .latin { font-size: 1.15rem; color: var(--ink); }
 
+/* Adjective Agreement (Grammar Exercises): the score line, the noun, and the explanation of each answer */
+.agree-stats { display: flex; flex-wrap: wrap; gap: 4px 22px; align-items: baseline; margin: 6px 0 14px; color: var(--ink-soft); }
+.agree-stats strong { color: var(--maroon-dark); font-size: 1.15rem; }
+.agree-question { text-align: center; margin: 8px 0 18px; }
+.agree-noun { font-size: 2.2rem; font-family: Georgia, serif; color: var(--maroon-dark); overflow-wrap: anywhere; }
+.agree-entry { color: var(--ink-soft); font-size: 0.9rem; margin-top: 2px; }
+.agree-feedback { max-width: 560px; margin: 14px auto 0; min-height: 1.5em; line-height: 1.5; }
+.agree-feedback > div { margin-top: 4px; }
+.agree-feedback.note { color: var(--ink-soft); }
+.agree-feedback.correct .agree-verdict { color: var(--good); font-weight: 600; }
+.agree-feedback.incorrect .agree-verdict { color: var(--bad); font-weight: 600; }
+.agree-verdict .latin { font-size: 1.25rem; color: var(--ink); }
+.agree-actions { text-align: center; margin-top: 14px; }
+
 .stat-row { display: flex; gap: 20px; justify-content: center; margin: 14px 0; flex-wrap: wrap; }
 .stat { text-align: center; }
 .stat .num { font-size: 1.5rem; font-weight: 600; color: var(--maroon-dark); }
