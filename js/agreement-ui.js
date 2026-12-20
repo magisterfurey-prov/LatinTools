@@ -4,16 +4,16 @@
 // its forms. The student types the form of the adjective that agrees with it in gender, number and case, and clicks
 // Next for another noun. Nothing is scored and no exp is given.
 //
-// The challenge (the "Adjective Agreement Challenge" button): the student picks the chapters the nouns come from (none
-// at first, as on the other pages) and clicks Start Challenge. Every round then gives a noun from those chapters and an
-// adjective as the dictionary lists it, a new adjective each round, and the student types the form of that adjective
-// that agrees with the noun. A right answer adds one to the streak and offers Next; a wrong answer ends the streak. The
+// The challenge (the "Adjective Agreement Challenge" button): the student picks the chapters the words come from (none
+// at first, as on the other pages) and clicks Start Challenge. Every round then gives a noun and an adjective as the
+// dictionary lists it, both from those chapters, a new adjective each round, and the student types the form of that
+// adjective that agrees with the noun. A right answer adds one to the streak and offers Next; a wrong answer ends the streak. The
 // best streak is the high score, for the whole book whichever chapters are picked.
 //
 // `tracker` is for the version with accounts: { load() -> { best, exp, cap }, record(score) -> the server's answer },
 // which keeps the challenge's high score and pays exp for it. Without one the high score is kept in this browser.
 import {
-  adjectivesOf, nounPool, nounChapters, makeQuestion, makeChallenge, fits, checkAnswer, readingsOf, describeReadings,
+  adjectivesOf, adjectiveChapters, nounPool, nounChapters, makeQuestion, makeChallenge, fits, checkAnswer, readingsOf, describeReadings,
   describeCells, describeGenders,
 } from './agreement.js';
 import { insertAtCursor, sameLatin, parseChapterList, formatChapterList } from './util.js';
@@ -88,7 +88,8 @@ export async function renderAgreement(area, {
   const wordIndex = word ? adjectives.findIndex(a => a.entry.latin === word || sameLatin(a.entry.latin.split(',')[0], word.split(',')[0])) : -1;
   let practiceAdj = adjectives[Math.max(0, wordIndex)];
   let selected = parseChapterList(chapters, CHAPTERS);   // the chapters the challenge's nouns come from (`chapters` is the link's text)
-  let pool = nounPool(vocab, selected);
+  let pool = nounPool(vocab, selected);                  // the challenge's nouns ...
+  let chalAdjectives = adjectivesOf(vocab, selected);    // ... and adjectives, from the picked chapters
   let mode = 'practice';        // 'practice', 'setup' (the challenge's chapters) or 'challenge'
   let high = tracker ? 0 : localHigh(book.id);
   let sent = 0;                 // the highest score the server has been told
@@ -326,18 +327,19 @@ export async function renderAgreement(area, {
     area.innerHTML = `
       <div class="agree-root">
         <h2>Adjective Agreement Challenge</h2>
-        <p>You get a noun in one of its forms and an adjective as the dictionary gives it. Type the form of that adjective
-          that agrees with the noun in gender, number, and case. After every right answer you get a new noun and a new
-          adjective; a wrong answer ends your streak. ${tracker
+        <p>You get a noun in one of its forms and an adjective as the dictionary gives it, both from the chapters you pick.
+          Type the form of that adjective that agrees with the noun in gender, number, and case. After every right answer
+          you get a new noun and a new adjective; a wrong answer ends your streak. ${tracker
             ? `Each answer past your high score earns 1 exp, up to ${cap} exp in all (both books together).`
             : 'Your best streak is kept in this browser as your high score.'}</p>
-        <div class="agree-label">Nouns from these chapters:</div>
+        <div class="agree-label">Nouns and adjectives from these chapters:</div>
         <div class="chapter-picker" id="agreeChapters"></div>
         <div class="agree-stats">
           <span>High score: <strong id="agreeHigh">${high}</strong></span>
           <span id="agreeExp"></span>
         </div>
         <div class="agree-actions" id="agreeSetupActions"></div>
+        <div class="legend" id="agreeSetupNote"></div>
         <div class="legend">The high score is for the whole book, whichever chapters are picked.</div>
       </div>`;
     drawChapters();
@@ -367,12 +369,24 @@ export async function renderAgreement(area, {
   function chooseChapters(next) {
     selected = next;
     pool = nounPool(vocab, selected);
+    chalAdjectives = adjectivesOf(vocab, selected);
     onChapters(formatChapterList(selected, CHAPTERS));
     drawChapters();
     drawSetupActions();
   }
 
-  // Start Challenge appears once at least one chapter is picked.
+  // "4–5, 7, 10–16": chapter numbers as a short list.
+  function chapterList(chapterNumbers) {
+    const runs = [];
+    for (const ch of chapterNumbers) {
+      const run = runs[runs.length - 1];
+      if (run && ch === run[1] + 1) run[1] = ch; else runs.push([ch, ch]);
+    }
+    return runs.map(([a, b]) => (a === b ? `${a}` : `${a}–${b}`)).join(', ');
+  }
+
+  // Start Challenge appears once the chapters picked have at least one noun and one adjective. Some chapters have no
+  // adjectives (Level 1's first three, for one), so a pick of those alone cannot start.
   function drawSetupActions() {
     const actions = $('agreeSetupActions');
     actions.innerHTML = '';
@@ -385,14 +399,20 @@ export async function renderAgreement(area, {
       btn.onclick = handler;
       actions.appendChild(btn);
     };
-    if (selected.size > 0) button('agreeStart', 'Start Challenge', startChallenge, false);
+    if (selected.size > 0 && chalAdjectives.length > 0) button('agreeStart', 'Start Challenge', startChallenge, false);
     else {
-      const hint = document.createElement('span');
+      const hint = document.createElement('div');
       hint.className = 'legend';
-      hint.textContent = 'Pick at least one chapter to start the challenge.';
+      hint.id = 'agreeSetupHint';
+      hint.textContent = selected.size === 0
+        ? 'Pick at least one chapter to start the challenge.'
+        : `The chapters picked have no adjectives. Add one that does: Ch. ${chapterList(adjectiveChapters(vocab))}.`;
       actions.appendChild(hint);
     }
     button('agreeBack', 'Back to practice', showPractice, true);
+    const note = $('agreeSetupNote');
+    if (note) note.textContent = selected.size > 0 && chalAdjectives.length === 1
+      ? `The chapters picked have only one adjective (${chalAdjectives[0].entry.latin.split(',')[0]}), so every round will use it.` : '';
   }
 
   function startChallenge() {
@@ -404,7 +424,7 @@ export async function renderAgreement(area, {
     area.innerHTML = `
       <div class="agree-root">
         <h2>Adjective Agreement Challenge</h2>
-        <div class="legend">${selected.size === CHAPTERS.length ? 'Nouns from every chapter' : `Nouns from Ch. ${list}`}. Type the form of the adjective that agrees with the noun.</div>
+        <div class="legend">${selected.size === CHAPTERS.length ? 'Nouns and adjectives from every chapter' : `Nouns and adjectives from Ch. ${list}`}. Type the form of the adjective that agrees with the noun.</div>
         <div class="agree-stats">
           <span>Score: <strong id="agreeScore">0</strong></span>
           <span>High score: <strong id="agreeHigh">${high}</strong></span>
@@ -427,7 +447,7 @@ export async function renderAgreement(area, {
   // A new noun and a new adjective.
   function askChallenge() {
     phase = 'asking';
-    const round = makeChallenge(pool, adjectives, Math.random, question ? { adj: chalAdj, question } : null);
+    const round = makeChallenge(pool, chalAdjectives, Math.random, question ? { adj: chalAdj, question } : null);
     chalAdj = round.adj;
     question = round.question;
     showQuestion();

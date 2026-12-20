@@ -81,13 +81,19 @@ export function adjectiveParadigm(entry) {
   return make ? make(entry) : null;
 }
 
-// Every adjective of a book's vocabulary that can be declined, each headword once, in vocabulary order.
-export function adjectivesOf(vocab) {
+// Every adjective of a book's vocabulary that can be declined, each headword once, in vocabulary order. `chapters` (a
+// Set of chapter numbers, or null for every chapter) limits them to the adjectives the vocabulary lists in those chapters.
+export function adjectivesOf(vocab, chapters = null) {
   const seen = new Set();
   return vocab
-    .filter(v => v.pos === 'Adjective' && !seen.has(v.latin) && seen.add(v.latin))
+    .filter(v => v.pos === 'Adjective' && (!chapters || chapters.has(v.chapter)) && !seen.has(v.latin) && seen.add(v.latin))
     .map(entry => ({ entry, ...adjectiveParadigm(entry) }))
     .filter(a => a.forms);
+}
+
+// The chapters that have an adjective, in order (some chapters, such as Level 1's first three, have none).
+export function adjectiveChapters(vocab) {
+  return [...new Set(vocab.filter(v => v.pos === 'Adjective' && adjectiveParadigm(v)).map(v => v.chapter))].sort((a, b) => a - b);
 }
 
 // ---------- The nouns ----------
