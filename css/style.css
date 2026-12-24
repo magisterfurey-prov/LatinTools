@@ -442,6 +442,27 @@ table.chart.synopsis-chart .label-short { display: none; }
 .chart-toolbar select { max-width: 100%; min-width: 0; }
 
 /* ---- Translation section ---- */
+/* The two exercises: Sentence Analysis and English to Latin */
+.mode-tabs { display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px; border: 1px solid var(--border); border-radius: 10px; background: var(--cream); }
+.mode-tabs button { background: transparent; color: var(--maroon-dark); border: 0; font-weight: 600; }
+.mode-tabs button[aria-pressed="true"] { background: var(--maroon); color: #fff; }
+@media (hover: hover) { .mode-tabs button[aria-pressed="false"]:hover { background: rgba(122,31,43,0.08); } }
+.sentence-item .english { font-size: 1.02rem; }
+.compose-english { font-size: 1.3rem; font-family: Georgia, serif; margin: 12px 0 16px; }
+.translation-box .compose-macrons { justify-content: flex-start; margin: 0 0 12px; }
+.translation-box .compose-macrons button { margin-right: 0; }
+@media (max-width: 640px) {
+  .mode-tabs { display: flex; }
+  .mode-tabs button { flex: 1 1 auto; }
+  #composeCheck, #composeReveal, #composeNext { margin-bottom: 8px; }
+}
+.compose-words { display: flex; flex-wrap: wrap; gap: 6px; font-size: 1.15rem; font-weight: 400; }
+.compose-word { padding: 1px 8px; border-radius: 6px; border: 1px solid var(--border); background: #fff; }
+.compose-word.ok { background: #e5f4ea; border-color: var(--good); }
+.compose-word.form, .compose-word.macron { background: #fff0cf; border-color: var(--gold); border-style: dashed; }
+.compose-word.extra { background: #fbe8e6; border-color: var(--bad); text-decoration: line-through; }
+.compose-problem { margin-top: 6px; font-weight: 400; }
+
 .sentence-list { display: flex; flex-direction: column; gap: 10px; }
 .sentence-item {
   background: #fff;

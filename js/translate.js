@@ -1,10 +1,14 @@
-import { BOOK, loadSentences, linkParam, updateLink } from './book.js';
+import { BOOK, loadSentences, loadCompositions, linkParam, updateLink } from './book.js';
 import { parseChapterList, formatChapterList } from './util.js';
 import { sentenceNumbers } from './sentence-numbers.js';
 import { hasAnswers, isAcceptedAnswer } from './translation-match.js';
+import { renderComposition, composedSentences } from './compose.js';
 
 const SENTENCES = await loadSentences();
 const NUMBERS = sentenceNumbers(SENTENCES);
+// The page's two exercises: analysing a Latin sentence, and putting an English one into Latin.
+const COMPOSITIONS = await loadCompositions();
+const COMPOSE_NUMBERS = sentenceNumbers(COMPOSITIONS);
 
 const CASE_OPTIONS = [
   ['nom', 'Nominative'], ['gen', 'Genitive'], ['dat', 'Dative'],
@@ -117,20 +121,32 @@ function saveProgress(p) {
   try { localStorage.setItem(PROGRESS_KEY, JSON.stringify(p)); } catch (e) {}
 }
 
+const listIntro = document.getElementById('listIntro');
 if (BOOK.id === 2) {
-  document.querySelector('#listCard > p').textContent = 'Pick a sentence. Each noun, pronoun, adjective, verb and infinitive starts with just a part-of-speech menu: choose its part of speech, and when you choose correctly the rest of its menus appear. Above nouns and pronouns, set case / number / gender; above verbs, set person / number / tense / mood; above infinitives, set tense / voice. Below each word, choose how it’s used in the sentence — for a subjunctive verb, choose why it is subjunctive (purpose clause, indirect question, …); for adjectives, choose which noun it agrees with, and for relative pronouns, the noun they refer to.';
+  listIntro.textContent = 'Pick a sentence. Each noun, pronoun, adjective, verb and infinitive starts with just a part-of-speech menu: choose its part of speech, and when you choose correctly the rest of its menus appear. Above nouns and pronouns, set case / number / gender; above verbs, set person / number / tense / mood; above infinitives, set tense / voice. Below each word, choose how it’s used in the sentence — for a subjunctive verb, choose why it is subjunctive (purpose clause, indirect question, …); for adjectives, choose which noun it agrees with, and for relative pronouns, the noun they refer to.';
 }
+const INTROS = {
+  analysis: listIntro.textContent,
+  latin: 'Pick an English sentence and type it in Latin. Each chapter’s sentences use only the words and grammar you have reached by that chapter. Check tells you which words are right, which have the wrong ending, and whether any are missing.',
+};
 
 const CHAPTERS = [...new Set(SENTENCES.map(s => s.chapter))].sort((a, b) => a - b);
 // A link can preselect the chapters and open a sentence: translate.html?ch=12&sentence=s40
+// (mode=latin, or an English to Latin sentence's id, opens that exercise).
 // No chapter is selected unless the link names some ("all" selects every chapter); a link to one sentence
 // without chapters selects that sentence's chapter, so the list behind it isn't empty.
-const linkedSentence = SENTENCES.find(s => s.id === linkParam('sentence'));
-const state = { chapters: parseChapterList(linkParam('ch'), CHAPTERS), activeSentence: null };
+const linkedComposition = COMPOSITIONS.find(s => s.id === linkParam('sentence'));
+const linkedSentence = linkedComposition || SENTENCES.find(s => s.id === linkParam('sentence'));
+const state = {
+  mode: linkedComposition || (!linkedSentence && linkParam('mode') === 'latin') ? 'latin' : 'analysis',
+  chapters: parseChapterList(linkParam('ch'), CHAPTERS),
+  activeSentence: null,
+};
 if (linkedSentence && linkParam('ch') == null) state.chapters.add(linkedSentence.chapter);
 
 function syncLink() {
   updateLink({
+    mode: state.mode === 'latin' ? 'latin' : null,
     ch: formatChapterList(state.chapters, CHAPTERS),
     sentence: state.activeSentence ? state.activeSentence.id : null,
   });
@@ -171,10 +187,17 @@ function renderChapterPicker() {
   });
 }
 
+// The sentences of the exercise on screen, from the picked chapters.
+function pickedSentences() {
+  const all = state.mode === 'latin' ? COMPOSITIONS : SENTENCES;
+  return all.filter(s => state.chapters.has(s.chapter));
+}
+
 function renderSentenceList() {
   syncLink();
-  const progress = loadProgress();
-  const filtered = SENTENCES.filter(s => state.chapters.has(s.chapter));
+  const latin = state.mode === 'latin';
+  const progress = latin ? composedSentences() : loadProgress();
+  const filtered = pickedSentences();
   sentenceListEl.innerHTML = '';
   if (filtered.length === 0) {
     sentenceListEl.innerHTML = '<div class="empty-state">Select at least one chapter.</div>';
@@ -186,13 +209,13 @@ function renderSentenceList() {
     const done = progress[s.id];
     item.innerHTML = `
       <div>
-        <span class="sentence-number">${NUMBERS.get(s.id)}.</span>
+        <span class="sentence-number">${(latin ? COMPOSE_NUMBERS : NUMBERS).get(s.id)}.</span>
         <span class="pill">Ch. ${s.chapter}</span>
-        <span class="latin">&nbsp;${escapeHtml(s.latin)}</span>
+        <span class="${latin ? 'english' : 'latin'}">&nbsp;${escapeHtml(latin ? s.english : s.latin)}</span>
       </div>
       <div class="status ${done ? 'done' : ''}">${done ? '✓ Done' : ''}</div>
     `;
-    item.onclick = () => openSentence(s.id);
+    item.onclick = () => (latin ? openComposition(s.id) : openSentence(s.id));
     sentenceListEl.appendChild(item);
   });
 }
@@ -303,6 +326,33 @@ function renderWordHTML(token, idx, tokens) {
   }
   return `<span class="plain-word latin">${escapeHtml(token.t)}</span>`;
 }
+
+function openComposition(id) {
+  const sentence = COMPOSITIONS.find(s => s.id === id);
+  state.activeSentence = sentence;
+  syncLink();
+  listCard.style.display = 'none';
+  analysisCard.style.display = 'block';
+  const list = pickedSentences();
+  const next = list[list.findIndex(s => s.id === id) + 1];
+  renderComposition(analysisArea, sentence, {
+    number: COMPOSE_NUMBERS.get(id),
+    onNext: next ? () => openComposition(next.id) : null,
+  });
+}
+
+function setMode(mode) {
+  state.mode = mode;
+  listIntro.textContent = INTROS[mode];
+  document.querySelectorAll('.mode-tabs button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.mode === mode)));
+}
+document.querySelectorAll('.mode-tabs button').forEach(button => {
+  button.onclick = () => {
+    setMode(button.dataset.mode);
+    renderChapterPicker();
+    renderSentenceList();
+  };
+});
 
 function openSentence(id) {
   const sentence = SENTENCES.find(s => s.id === id);
@@ -479,6 +529,8 @@ backBtn.onclick = () => {
   renderSentenceList();
 };
 
+setMode(state.mode);
 renderChapterPicker();
 renderSentenceList();
-if (linkedSentence) openSentence(linkedSentence.id);
+if (linkedComposition) openComposition(linkedComposition.id);
+else if (linkedSentence) openSentence(linkedSentence.id);

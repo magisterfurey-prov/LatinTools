@@ -74,8 +74,8 @@ let verbVoice = linkParam('voice') === 'pass' ? 'pass' : 'act';
 // Latin headword of the word last shown, so re-rendering keeps it selected.
 let currentWord = linkParam('word');
 // The Adjective Agreement section has a practice screen (the student picks the adjective) and a challenge (a link with
-// challenge=1 opens it at its chapter picker). The challenge takes its nouns from the chapters in the link, as it writes
-// them (ch=3-5,8 or ch=all).
+// challenge=1 opens it at its chapter picker). Both take their nouns from the chapters in the link, as the pages write
+// them (ch=3-5,8 or ch=all); the challenge takes its adjectives from them too.
 let agreementChallenge = linkParam('challenge') === '1';
 let agreementChapters = linkParam('ch');
 
@@ -416,7 +416,7 @@ function syncLink() {
     voices: picks(synopsis.voices, VOICES),
     tenses: picks(synopsis.tenses, TENSES),
     person: syn ? synopsis.person.replace(/^(sg|pl)(\d)$/, '$2$1') : null,
-    ch: challenging ? agreementChapters : null,
+    ch: activeChart.kind === 'agreement' ? agreementChapters : null,
     challenge: challenging ? 1 : null,
     word: !challenging && currentWord ? currentWord.split(',')[0].trim() : null,
   });

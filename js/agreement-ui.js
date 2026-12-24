@@ -1,7 +1,7 @@
 // The Adjective Agreement section of the Grammar Exercises page (the questions and marking are in agreement.js).
 //
-// Practice: the student picks an adjective from the book's vocabulary, and a noun from any chapter comes up in one of
-// its forms. The student types the form of the adjective that agrees with it in gender, number and case, and clicks
+// Practice: the student picks an adjective from the book's vocabulary and the chapters the nouns come from (none at first,
+// as on the other pages), and a noun from those chapters comes up in one of its forms. The student types the form of the adjective that agrees with it in gender, number and case, and clicks
 // Next for another noun. Nothing is scored and no exp is given.
 //
 // The challenge (the "Adjective Agreement Challenge" button): the student picks the chapters the words come from (none
@@ -34,9 +34,10 @@ function saveLocalHigh(book, value) {
   } catch (e) {}
 }
 
-// The noun as the vocabulary lists it, for the line under the question: "mīles, mīlitis, m. — soldier".
+// The noun as the vocabulary lists it, for the line under the question: "mīles, mīlitis — soldier". The gender is
+// left out on purpose: knowing it is part of the exercise (the feedback gives it after the answer).
 function entryLine(noun) {
-  return `${noun.latin}, ${noun.genitive}, ${noun.gender} — ${noun.english}`;
+  return `${noun.latin}, ${noun.genitive} — ${noun.english}`;
 }
 
 // "mīlitibus is dative/ablative plural of mīles (masculine)"
@@ -84,12 +85,11 @@ export async function renderAgreement(area, {
   const alive = () => area._agreementRender === token && area.querySelector('.agree-root') !== null;
   const $ = id => area.querySelector('#' + id);
 
-  const practicePool = nounPool(vocab);
   const wordIndex = word ? adjectives.findIndex(a => a.entry.latin === word || sameLatin(a.entry.latin.split(',')[0], word.split(',')[0])) : -1;
   let practiceAdj = adjectives[Math.max(0, wordIndex)];
-  let selected = parseChapterList(chapters, CHAPTERS);   // the chapters the challenge's nouns come from (`chapters` is the link's text)
-  let pool = nounPool(vocab, selected);                  // the challenge's nouns ...
-  let chalAdjectives = adjectivesOf(vocab, selected);    // ... and adjectives, from the picked chapters
+  let selected = parseChapterList(chapters, CHAPTERS);   // the chapters picked, shared by practice and the challenge (`chapters` is the link's text)
+  let pool = nounPool(vocab, selected);                  // the nouns from them, for both ...
+  let chalAdjectives = adjectivesOf(vocab, selected);    // ... and the adjectives, for the challenge
   let mode = 'practice';        // 'practice', 'setup' (the challenge's chapters) or 'challenge'
   let high = tracker ? 0 : localHigh(book.id);
   let sent = 0;                 // the highest score the server has been told
@@ -253,15 +253,17 @@ export async function renderAgreement(area, {
     area.innerHTML = `
       <div class="agree-root">
         <h2>Adjective Agreement</h2>
-        <p>A noun appears in one of its forms. Pick an adjective, then type the form of it that agrees with the noun in
-          gender, number, and case. Get it right and click Next for another noun. The noun is in the nominative, genitive,
-          dative, accusative, or ablative.</p>
+        <p>A noun appears in one of its forms. Choose the chapters its nouns come from, pick an adjective, then type the form
+          of it that agrees with the noun in gender, number, and case. Get it right and click Next for another noun. The noun
+          is in the nominative, genitive, dative, accusative, or ablative.</p>
         <div class="agree-offer">
           <button type="button" id="agreeChallengeBtn">Adjective Agreement Challenge</button>
           <span class="legend">${tracker
             ? 'A new adjective every round, a streak that ends at the first wrong answer, and exp for a new high score.'
             : 'A new adjective every round, and a streak that ends at the first wrong answer. Your best streak is kept as your high score.'}</span>
         </div>
+        <div class="agree-label">Nouns from these chapters:</div>
+        <div class="chapter-picker" id="agreeChapters"></div>
         <div class="chart-toolbar">
           <label for="agreeAdj">Adjective:</label>
           <select id="agreeAdj"></select>
@@ -284,6 +286,7 @@ export async function renderAgreement(area, {
     select.onchange = () => {
       practiceAdj = adjectives[Number(select.value)];
       onWord(practiceAdj.entry.latin);
+      if (!question) return;   // no chapter picked yet: nothing to ask
       // The same noun stays until it is answered (no re-rolling for an easier one), unless the new adjective has no
       // form for it (paucī has no singular).
       if (phase === 'asking' && !fits(practiceAdj, question)) { askPractice(); return; }
@@ -292,13 +295,28 @@ export async function renderAgreement(area, {
     $('agreeChallengeBtn').onclick = openChallenge;
     wireAnswerForm();
     onWord(practiceAdj.entry.latin);
+    onChapters(formatChapterList(selected, CHAPTERS));   // a link's chapters, tidied
+    drawChapters();
     askPractice();
   }
 
   function askPractice() {
     phase = 'asking';
-    question = makeQuestion(practicePool, practiceAdj, Math.random, question);
+    if (!pool.length) { showNoChapters(); return; }
+    question = makeQuestion(pool, practiceAdj, Math.random, question);
     showQuestion();
+  }
+
+  // Practice with no chapter picked: there is no noun to ask about.
+  function showNoChapters() {
+    question = null;
+    $('agreeNoun').textContent = '';
+    $('agreeEntry').textContent = 'Pick at least one chapter above to get a noun.';
+    $('agreeInput').value = '';
+    setFormLocked(true);
+    $('agreeFeedback').className = 'agree-feedback';
+    $('agreeFeedback').innerHTML = '';
+    $('agreeActions').innerHTML = '';
   }
 
   // ---------- The challenge ----------
@@ -372,7 +390,10 @@ export async function renderAgreement(area, {
     chalAdjectives = adjectivesOf(vocab, selected);
     onChapters(formatChapterList(selected, CHAPTERS));
     drawChapters();
-    drawSetupActions();
+    if (mode === 'setup') { drawSetupActions(); return; }
+    // Practice: a noun on the screen that is not from the picked chapters is replaced (nothing is scored there, so there
+    // is nothing to gain by re-rolling). After an answer, the next noun comes from the new chapters.
+    if (phase === 'asking' && !(question && pool.some(n => n.latin === question.noun.latin && n.genitive === question.noun.genitive))) askPractice();
   }
 
   // "4–5, 7, 10–16": chapter numbers as a short list.

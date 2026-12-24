@@ -39,6 +39,11 @@ export async function loadSentences(book = BOOK) {
   return (await import(`${book.dir}sentences.js`)).SENTENCES;
 }
 
+// The sentences of the English to Latin exercise.
+export async function loadCompositions(book = BOOK) {
+  return (await import(`${book.dir}english-latin.js`)).COMPOSITIONS;
+}
+
 // Level 2 students know every Level 1 word too, so the grammar charts draw on
 // both books (Level 2 words first).
 export async function loadChartVocab() {
