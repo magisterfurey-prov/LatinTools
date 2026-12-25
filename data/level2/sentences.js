@@ -391,6 +391,81 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s146",
+  "chapter": 1,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Deus autem pācis sit cum omnibus vōbīs. Āmēn.",
+  "english": "And may the God of peace be with all of you. Amen.",
+  "source": "Latin Vulgate, Romans 15:33",
+  "grammarNotes": "A whole verse: St. Paul’s blessing on the Christians of Rome.",
+  "tokens": [
+   {
+    "t": "Deus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "autem",
+    "p": "conj"
+   },
+   {
+    "t": "pācis",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "f",
+    "role": "possessive"
+   },
+   {
+    "t": "sit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": [
+     "optative",
+     "volitive"
+    ]
+   },
+   {
+    "t": "cum",
+    "p": "prep"
+   },
+   {
+    "t": "omnibus",
+    "p": "adj",
+    "agrees": 6
+   },
+   {
+    "t": "vōbīs",
+    "p": "pn",
+    "case": "abl",
+    "num": "pl",
+    "role": [
+     "object-of-prep",
+     "abl-accompaniment"
+    ]
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   },
+   {
+    "t": "Āmēn",
+    "p": "interj"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s9",
   "chapter": 2,
   "type": "Original Composition",
@@ -871,6 +946,63 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "intransitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s147",
+  "chapter": 2,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Audiat terra verba ōris meī.",
+  "english": "Let the earth hear the words of my mouth.",
+  "source": "Latin Vulgate, Deuteronomy 32:1",
+  "grammarNotes": "Moses begins his last song by calling on heaven and earth to listen.",
+  "tokens": [
+   {
+    "t": "Audiat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": [
+     "volitive",
+     "optative"
+    ]
+   },
+   {
+    "t": "terra",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject"
+   },
+   {
+    "t": "verba",
+    "p": "n",
+    "case": "acc",
+    "num": "pl",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": "ōris",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "n",
+    "role": "possessive"
+   },
+   {
+    "t": "meī",
+    "p": "adj",
+    "agrees": 3
    },
    {
     "t": ".",
@@ -1494,6 +1626,98 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s148",
+  "chapter": 3,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et cōnsilium fēcērunt ut Iēsum dolō tenērent, et occīderent.",
+  "english": "And they made a plan to seize Jesus by trickery and kill him (literally, “so that they might hold Jesus by trickery, and might kill him”).",
+  "source": "Latin Vulgate, Matthew 26:4",
+  "grammarNotes": "A whole verse, about the chief priests and the elders. Iēsūs, acc. Iēsum, m. is Jesus.",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "cōnsilium",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": "fēcērunt",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "ut",
+    "p": "conj"
+   },
+   {
+    "t": "Iēsum",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
+   },
+   {
+    "t": "dolō",
+    "p": "n",
+    "case": "abl",
+    "num": "sg",
+    "gender": "m",
+    "role": [
+     "abl-instrument",
+     "abl-manner"
+    ]
+   },
+   {
+    "t": "tenērent",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "impf",
+    "mood": "subj",
+    "role": [
+     "purpose-clause",
+     "indirect-command"
+    ]
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "occīderent",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "impf",
+    "mood": "subj",
+    "role": [
+     "purpose-clause",
+     "indirect-command"
+    ]
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s25",
   "chapter": 4,
   "type": "Original Composition",
@@ -2007,6 +2231,57 @@ export const SENTENCES = [
    },
    {
     "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s149",
+  "chapter": 4,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Scītis quid fēcerim vōbīs?",
+  "english": "Do you all know what I have done for you all?",
+  "source": "Latin Vulgate, John 13:12",
+  "grammarNotes": "Jesus has just washed his disciples’ feet.",
+  "tokens": [
+   {
+    "t": "Scītis",
+    "p": "v",
+    "person": 2,
+    "num": "pl",
+    "tense": "pres",
+    "mood": "ind",
+    "role": [
+     "transitive-verb",
+     "head-verb"
+    ]
+   },
+   {
+    "t": "quid",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "fēcerim",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "perf",
+    "mood": "subj",
+    "role": "indirect-question"
+   },
+   {
+    "t": "vōbīs",
+    "p": "pn",
+    "case": "dat",
+    "num": "pl",
+    "role": "indirect-object"
+   },
+   {
+    "t": "?",
     "p": "punct"
    }
   ]
@@ -2573,6 +2848,84 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s150",
+  "chapter": 5,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et rogāre coepērunt eum ut discēderet dē fīnibus eōrum.",
+  "english": "And they began to ask him to leave their territory (literally, “to depart from their borders”).",
+  "source": "Latin Vulgate, Mark 5:17",
+  "grammarNotes": "A whole verse. The people of the region where Jesus has driven out demons speak to him. The plural “fīnēs” (“borders”) means “territory.”",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "rogāre",
+    "p": "vinf",
+    "tense": "pres",
+    "voice": "act",
+    "role": "complementary-infinitive"
+   },
+   {
+    "t": "coepērunt",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "main-verb-complementary-infinitive"
+   },
+   {
+    "t": "eum",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "ut",
+    "p": "conj"
+   },
+   {
+    "t": "discēderet",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "impf",
+    "mood": "subj",
+    "role": "indirect-command"
+   },
+   {
+    "t": "dē",
+    "p": "prep"
+   },
+   {
+    "t": "fīnibus",
+    "p": "n",
+    "case": "abl",
+    "num": "pl",
+    "gender": "m",
+    "role": [
+     "object-of-prep",
+     "abl-place-from-which"
+    ]
+   },
+   {
+    "t": "eōrum",
+    "p": "pn",
+    "case": "gen",
+    "num": "pl",
+    "role": "possessive"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s41",
   "chapter": 6,
   "type": "Original Composition",
@@ -3122,6 +3475,54 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s151",
+  "chapter": 6,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Iūstior tū es quam ego.",
+  "english": "You are more just than I.",
+  "source": "Latin Vulgate, 1 Samuel 24:18 (24:17 in most English Bibles)",
+  "grammarNotes": "King Saul says this to David, who has spared his life.",
+  "tokens": [
+   {
+    "t": "Iūstior",
+    "p": "adj",
+    "agrees": 1
+   },
+   {
+    "t": "tū",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "es",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "linking-verb"
+   },
+   {
+    "t": "quam",
+    "p": "adv"
+   },
+   {
+    "t": "ego",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s49",
   "chapter": 7,
   "type": "Original Composition",
@@ -3565,6 +3966,144 @@ export const SENTENCES = [
     "p": "v",
     "person": 3,
     "num": "pl",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s152",
+  "chapter": 7,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Nōn enim quod volō bonum, hoc faciō: sed quod nōlō malum, hoc agō.",
+  "english": "For I do not do the good that I want, but I do the bad that I do not want.",
+  "source": "Latin Vulgate, Romans 7:19",
+  "grammarNotes": "A whole verse. “Bonum” and “malum” are used as neuter nouns and stand inside the relative clauses; “hoc” picks each one up again.",
+  "tokens": [
+   {
+    "t": "Nōn",
+    "p": "adv"
+   },
+   {
+    "t": "enim",
+    "p": "conj"
+   },
+   {
+    "t": "quod",
+    "p": "pn",
+    "pos": [
+     "pn",
+     "adj"
+    ],
+    "antecedent": 4,
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "volō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "bonum",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "hoc",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "faciō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "sed",
+    "p": "conj"
+   },
+   {
+    "t": "quod",
+    "p": "pn",
+    "pos": [
+     "pn",
+     "adj"
+    ],
+    "antecedent": 12,
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "nōlō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "malum",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "hoc",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "agō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
     "tense": "pres",
     "mood": "ind",
     "role": "transitive-verb"
@@ -4059,6 +4598,82 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "deponent-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s153",
+  "chapter": 8,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Nōn enim possumus quae vīdimus et audīvimus nōn loquī.",
+  "english": "For we cannot help speaking of the things that we have seen and heard (literally, “we are not able not to speak”).",
+  "source": "Latin Vulgate, Acts 4:20",
+  "grammarNotes": "A whole verse. Peter and John answer the council that has ordered them to be silent. “Those things” is understood with “quae.”",
+  "tokens": [
+   {
+    "t": "Nōn",
+    "p": "adv"
+   },
+   {
+    "t": "enim",
+    "p": "conj"
+   },
+   {
+    "t": "possumus",
+    "p": "v",
+    "person": 1,
+    "num": "pl",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "main-verb-complementary-infinitive"
+   },
+   {
+    "t": "quae",
+    "p": "pn",
+    "case": "acc",
+    "num": "pl",
+    "role": "direct-object"
+   },
+   {
+    "t": "vīdimus",
+    "p": "v",
+    "person": 1,
+    "num": "pl",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "audīvimus",
+    "p": "v",
+    "person": 1,
+    "num": "pl",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "nōn",
+    "p": "adv"
+   },
+   {
+    "t": "loquī",
+    "p": "vinf",
+    "tense": "pres",
+    "voice": [
+     "dep",
+     "pass"
+    ],
+    "role": "complementary-infinitive"
    },
    {
     "t": ".",
@@ -4589,6 +5204,104 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "deponent-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s154",
+  "chapter": 9,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Ō mulier, māgna est fidēs tua: fīat tibi sīcut vīs.",
+  "english": "O woman, your faith is great: let it be done for you just as you want.",
+  "source": "Latin Vulgate, Matthew 15:28",
+  "grammarNotes": "Jesus answers a Canaanite woman who has asked him to heal her daughter.",
+  "tokens": [
+   {
+    "t": "Ō",
+    "p": "interj"
+   },
+   {
+    "t": "mulier",
+    "p": "n",
+    "case": "voc",
+    "num": "sg",
+    "gender": "f",
+    "role": "vocative"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "māgna",
+    "p": "adj",
+    "agrees": 5
+   },
+   {
+    "t": "est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "linking-verb"
+   },
+   {
+    "t": "fidēs",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject"
+   },
+   {
+    "t": "tua",
+    "p": "adj",
+    "agrees": 5
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "fīat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": [
+     "volitive",
+     "optative"
+    ]
+   },
+   {
+    "t": "tibi",
+    "p": "pn",
+    "case": "dat",
+    "num": "sg",
+    "role": "indirect-object"
+   },
+   {
+    "t": "sīcut",
+    "p": "adv"
+   },
+   {
+    "t": "vīs",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": [
+     "transitive-verb",
+     "intransitive-verb"
+    ]
    },
    {
     "t": ".",
@@ -5144,6 +5857,54 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s155",
+  "chapter": 10,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "In domum Dominī ībimus.",
+  "english": "We will go into the house of the Lord.",
+  "source": "Latin Vulgate, Psalm 121:1 (122:1 in most English Bibles)",
+  "grammarNotes": "The song of the pilgrims on their way up to Jerusalem.",
+  "tokens": [
+   {
+    "t": "In",
+    "p": "prep"
+   },
+   {
+    "t": "domum",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "f",
+    "role": [
+     "object-of-prep",
+     "acc-place-to-which"
+    ]
+   },
+   {
+    "t": "Dominī",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "m",
+    "role": "possessive"
+   },
+   {
+    "t": "ībimus",
+    "p": "v",
+    "person": 1,
+    "num": "pl",
+    "tense": "fut",
+    "mood": "ind",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s81",
   "chapter": 11,
   "type": "Original Composition",
@@ -5626,6 +6387,118 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "intransitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s156",
+  "chapter": 11,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et vocāvit nōmen ēius Iōsēph, dīcēns: Addat mihi Dominus fīlium alterum.",
+  "english": "And she called his name Joseph, saying, “May the Lord add another son for me.”",
+  "source": "Latin Vulgate, Genesis 30:24",
+  "grammarNotes": "A whole verse. Rachel names her first child; Iōsēph is a name that does not change its form. “Dīcēns” describes Rachel, who is not named, so it agrees with no noun here.",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "vocāvit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "nōmen",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": "ēius",
+    "p": "pn",
+    "case": "gen",
+    "num": "sg",
+    "role": "possessive"
+   },
+   {
+    "t": "Iōsēph",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": [
+     "subject-complement",
+     "direct-object"
+    ]
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "dīcēns",
+    "p": "adj",
+    "pos": [
+     "adj",
+     "v"
+    ],
+    "agrees": null
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "Addat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": [
+     "optative",
+     "volitive"
+    ]
+   },
+   {
+    "t": "mihi",
+    "p": "pn",
+    "case": "dat",
+    "num": "sg",
+    "role": "indirect-object"
+   },
+   {
+    "t": "Dominus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "fīlium",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
+   },
+   {
+    "t": "alterum",
+    "p": "adj",
+    "agrees": 11
    },
    {
     "t": ".",
@@ -6256,6 +7129,123 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s157",
+  "chapter": 12,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Omnēs autem Isrāēlītae, cum vīdissent virum, fūgērunt ā faciē ēius, timentēs eum valdē.",
+  "english": "But all the Israelites, when they had seen the man, fled from his face, fearing him greatly.",
+  "source": "Latin Vulgate, 1 Samuel 17:24",
+  "grammarNotes": "A whole verse. The man is Goliath. Isrāēlītae, Isrāēlītārum, m. pl. are the Israelites.",
+  "tokens": [
+   {
+    "t": "Omnēs",
+    "p": "adj",
+    "agrees": 2
+   },
+   {
+    "t": "autem",
+    "p": "conj"
+   },
+   {
+    "t": "Isrāēlītae",
+    "p": "n",
+    "case": "nom",
+    "num": "pl",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "cum",
+    "p": "conj"
+   },
+   {
+    "t": "vīdissent",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "plup",
+    "mood": "subj",
+    "role": "cum-clause"
+   },
+   {
+    "t": "virum",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "fūgērunt",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "tense": "perf",
+    "mood": "ind",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "ā",
+    "p": "prep"
+   },
+   {
+    "t": "faciē",
+    "p": "n",
+    "case": "abl",
+    "num": "sg",
+    "gender": "f",
+    "role": [
+     "object-of-prep",
+     "abl-place-from-which"
+    ]
+   },
+   {
+    "t": "ēius",
+    "p": "pn",
+    "case": "gen",
+    "num": "sg",
+    "role": "possessive"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "timentēs",
+    "p": "adj",
+    "pos": [
+     "adj",
+     "v"
+    ],
+    "agrees": 2
+   },
+   {
+    "t": "eum",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "valdē",
+    "p": "adv"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s97",
   "chapter": 13,
   "type": "Original Composition",
@@ -6766,6 +7756,136 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "intransitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s158",
+  "chapter": 13,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et vōx facta est dē nūbe, dīcēns: Hic est Fīlius meus dīlēctus, ipsum audīte.",
+  "english": "And a voice came from the cloud, saying, “This is my beloved Son; listen to him.”",
+  "source": "Latin Vulgate, Luke 9:35",
+  "grammarNotes": "A whole verse, from the Transfiguration. “Facta est” is literally “was made”; “ipsum” is stronger than “eum.”",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "vōx",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject"
+   },
+   {
+    "t": "facta est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "perf",
+    "mood": "ind",
+    "role": [
+     "passive-verb",
+     "intransitive-verb"
+    ]
+   },
+   {
+    "t": "dē",
+    "p": "prep"
+   },
+   {
+    "t": "nūbe",
+    "p": "n",
+    "case": "abl",
+    "num": "sg",
+    "gender": "f",
+    "role": [
+     "object-of-prep",
+     "abl-place-from-which"
+    ]
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "dīcēns",
+    "p": "adj",
+    "pos": [
+     "adj",
+     "v"
+    ],
+    "agrees": 1
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "Hic",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "linking-verb"
+   },
+   {
+    "t": "Fīlius",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
+   },
+   {
+    "t": "meus",
+    "p": "adj",
+    "agrees": 10
+   },
+   {
+    "t": "dīlēctus",
+    "p": "adj",
+    "pos": [
+     "adj",
+     "v"
+    ],
+    "agrees": 10
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "ipsum",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": "audīte",
+    "p": "v",
+    "person": 2,
+    "num": "pl",
+    "tense": "pres",
+    "mood": "imp",
+    "role": "transitive-verb"
    },
    {
     "t": ".",
@@ -7405,6 +8525,121 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "b2s159",
+  "chapter": 14,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Quantus ergō sum ego, ut respondeam eī, et loquar verbīs meīs cum eō?",
+  "english": "How great, then, am I, that I should answer him and speak with him in my own words?",
+  "source": "Latin Vulgate, Job 9:14",
+  "grammarNotes": "A whole verse. Job asks how he could argue with God.",
+  "tokens": [
+   {
+    "t": "Quantus",
+    "p": "adj",
+    "agrees": 3
+   },
+   {
+    "t": "ergō",
+    "p": "conj"
+   },
+   {
+    "t": "sum",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "linking-verb"
+   },
+   {
+    "t": "ego",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "ut",
+    "p": "conj"
+   },
+   {
+    "t": "respondeam",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": "result-clause"
+   },
+   {
+    "t": "eī",
+    "p": "pn",
+    "case": "dat",
+    "num": "sg",
+    "role": "indirect-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "loquar",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "subj",
+    "role": [
+     "result-clause",
+     "deponent-verb"
+    ]
+   },
+   {
+    "t": "verbīs",
+    "p": "n",
+    "case": "abl",
+    "num": "pl",
+    "gender": "n",
+    "role": [
+     "abl-instrument",
+     "abl-manner"
+    ]
+   },
+   {
+    "t": "meīs",
+    "p": "adj",
+    "agrees": 11
+   },
+   {
+    "t": "cum",
+    "p": "prep"
+   },
+   {
+    "t": "eō",
+    "p": "pn",
+    "case": "abl",
+    "num": "sg",
+    "role": [
+     "object-of-prep",
+     "abl-accompaniment"
+    ]
+   },
+   {
+    "t": "?",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "b2s113",
   "chapter": 15,
   "type": "Original Composition",
@@ -7898,6 +9133,93 @@ export const SENTENCES = [
     "tense": "pres",
     "mood": "ind",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "b2s160",
+  "chapter": 15,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Stat ad iūdicandum Dominus, et stat ad iūdicandōs populōs.",
+  "english": "The Lord stands to judge, and he stands to judge the peoples.",
+  "source": "Latin Vulgate, Isaiah 3:13",
+  "grammarNotes": "A whole verse, with a gerund in the first half and a gerundive in the second.",
+  "tokens": [
+   {
+    "t": "Stat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "ad",
+    "p": "prep"
+   },
+   {
+    "t": "iūdicandum",
+    "p": "n",
+    "pos": [
+     "n",
+     "v"
+    ],
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "object-of-prep"
+   },
+   {
+    "t": "Dominus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "stat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "mood": "ind",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "ad",
+    "p": "prep"
+   },
+   {
+    "t": "iūdicandōs",
+    "p": "adj",
+    "pos": [
+     "adj",
+     "v"
+    ],
+    "agrees": 9
+   },
+   {
+    "t": "populōs",
+    "p": "n",
+    "case": "acc",
+    "num": "pl",
+    "gender": "m",
+    "role": "object-of-prep"
    },
    {
     "t": ".",

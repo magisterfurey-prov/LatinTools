@@ -793,4 +793,91 @@ export const ANSWERS = {
     "[you all | y'all | yall] [do not possess | do not own | do not have] (the) [external | outward] [things | matters | affairs] [for certain | for sure | with certainty | certainly].",
     "[for certain | for sure | with certainty | certainly] [you all | y'all | yall] [do not possess | do not own | do not have] (the) [external | outward] [things | matters | affairs].",
   ],
+  // The bonus verses from the Vulgate, one for each chapter from 1 to 21.
+  s210: [
+    "And Cain (was | is) a farmer.",
+  ],
+  s211: [
+    "There [is no water | is not water | is not any water | are no waters | are not waters | are not any waters].",
+  ],
+  s212: [
+    "I [do not have a | do not have any | have no | have not got a | have not a | am not having a] [husband | man].",
+  ],
+  s213: [
+    "The [land | earth | ground | soil] is good.",
+    "Good is the [land | earth | ground | soil].",
+    "It is a good land.",
+  ],
+  s214: [
+    "Simeon [is held | is being held | is kept | is being kept] in (the | his) [chains | fetters | bonds].",
+  ],
+  s215: [
+    "[he | she | it | s/he | he/she] is in (the) [darkness | shadows | dark], and (he | she | it | s/he | he/she) [walks | is walking | does walk] in (the) [darkness | shadows | dark].",
+  ],
+  s216: [
+    "She is my sister.",
+  ],
+  s217: [
+    "[Are you | You are] (the) king of (the) Jews?",
+    "[Are you | You are] the Jews' king?",
+  ],
+  s218: [
+    "(There is) a time [of | for] war, and (there is) a time [of | for] peace.",
+  ],
+  s219: [
+    "[Do you believe | Are you believing | You believe | You do believe] in [the son of God | God's son]?",
+  ],
+  s220: [
+    "And the word was God.",
+    "And God was the word.",
+  ],
+  s221: [
+    "(the) peace I [leave | leave behind | am leaving | do leave] [to | for | with] [you | you all | y'all | yall], (and) my peace I [give | am giving | do give] [to | unto] [you | you all | y'all | yall].",
+    "I [leave | am leaving | do leave] (the) peace [to | for | with] [you | you all | y'all | yall], (and) I [give | am giving | do give] my peace to [you | you all | y'all | yall].",
+    "I [leave | am leaving | do leave] [you | you all | y'all | yall] (the) peace, (and) I [give | am giving | do give] [you | you all | y'all | yall] my peace.",
+    "I [leave | am leaving | do leave] (the) peace [to | for | with] [you | you all | y'all | yall], (and) I [give | am giving | do give] [you | you all | y'all | yall] my peace.",
+    "I [leave | am leaving | do leave] [you | you all | y'all | yall] (the) peace, (and) I [give | am giving | do give] my peace to [you | you all | y'all | yall].",
+    "I [leave behind | am leaving behind | do leave behind] (the) peace [to | for | with] [you | you all | y'all | yall], (and) I [give | am giving | do give] my peace to [you | you all | y'all | yall].",
+  ],
+  s222: [
+    "Do not be [conquered | defeated | overcome | beaten] by (the) [evil | bad], but [conquer | defeat | overcome | beat] (the) [evil | bad] [with | by | in | through] (the) good.",
+    "Do not be [conquered | defeated | overcome | beaten] by (the) [evil | bad], but [with | by | in | through] (the) good [conquer | defeat | overcome | beat] (the) [evil | bad].",
+  ],
+  s223: [
+    "[he who | she who | s/he who | he/she who | the one who | the man who | the person who | a person who | whoever | he that | the one that] has the son has (the) life, (and | but) [he who | she who | s/he who | he/she who | the one who | the man who | the person who | a person who | whoever | he that | the one that] [does not have | has not] the son [does not have life | does not have the life | has no life | has not life].",
+    "Those who have the son have (the) life, (and | but) those who do not have the son [do not have life | do not have the life | have no life].",
+  ],
+  s224: [
+    "(But) who do [you all | y'all | yall] (however) say (that) I am?",
+    "(But) who are [you all | y'all | yall] (however) saying (that) I am?",
+    "But [you all | y'all | yall], who do [you all | y'all | yall | you] say (that) I am?",
+    "[you all | y'all | yall], however, who do [you all | y'all | yall | you] say (that) I am?",
+    "(But) [whom | who] do [you all | y'all | yall] (however) say me to be?",
+    "But [you all | y'all | yall], [whom | who] do [you all | y'all | yall | you] say me to be?",
+    "However, who do [you all | y'all | yall] say (that) I am?",
+  ],
+  s225: [
+    "God [said | did say | has said | spoke | did speak | has spoken] to Moses, (that) I am [who I am | who am | he who am | he who is | the one who is | the one who am | the one who I am | that I am | what I am].",
+  ],
+  s226: [
+    "(But) Jesus (however) had [spoken | talked] [about | concerning | of] [his | that man's | the man's | Lazarus' | Lazarus's] death.",
+    "(But) Jesus (however) had [spoken | talked] [about | concerning | of] the death of [him | that man | the man | Lazarus].",
+    "However, Jesus had [spoken | talked] [about | concerning | of] [his | that man's | the man's | Lazarus' | Lazarus's] death.",
+  ],
+  s227: [
+    "If he [comes | has come | will have come | shall have come] [to | toward | towards] me, I [will not see | shall not see | will not be seeing | shall not be seeing] him.",
+    "I [will not see | shall not see | will not be seeing | shall not be seeing] him if he [comes | has come | will have come | shall have come] [to | toward | towards] me.",
+  ],
+  s228: [
+    "And the word [was made | has been made | became | has become | was turned into | was made into] (the) flesh, and (he | it | has) [lived | dwelt | dwelled | did live | did dwell] [among | amongst | in | with] us.",
+    "And the word [was made | has been made | became | has become] (the) flesh, and [he | it] has [lived | dwelt | dwelled] [among | amongst | in | with] us.",
+  ],
+  s229: [
+    "And he [says | is saying | does say] to them, peace (be) [to | with | unto | for] [you | you all | y'all | yall], [it is I | I am | it is me | I am he], do not [be afraid | fear | be scared].",
+    "And he [tells | is telling | does tell] them, peace (be) [to | with | unto | for] [you | you all | y'all | yall], [it is I | I am | it is me | I am he], do not [be afraid | fear | be scared].",
+  ],
+  s230: [
+    "[he who | she who | the one who | the man who | the person who | whoever | he that | the one that] [conquers | has conquered | will have conquered | shall have conquered | wins | has won | will have won | is victorious | overcomes | has overcome | will have overcome] [will | shall] [possess | own | have] these things, and I [will | shall] be [God to him | his God | a God for him], and he [will | shall] be [a son to me | my son | a son for me].",
+    "[he who | she who | the one who | the man who | the person who | whoever | he that | the one that] [conquers | has conquered | will have conquered | shall have conquered | wins | has won | will have won | is victorious | overcomes | has overcome | will have overcome] [will | shall] [possess | own | have] these things, and to him I [will | shall] be God, and to me he [will | shall] be a son.",
+  ],
 };

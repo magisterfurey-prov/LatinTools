@@ -503,7 +503,7 @@ const IRREGULAR_VERBS = {
       pres: list('fīō fīs fit fīmus fītis fīunt'), impf: list('fīēbam fīēbās fīēbat fīēbāmus fīēbātis fīēbant'),
       fut: list('fīam fīēs fīet fīēmus fīētis fīent'),
     },
-    subj: { pres: list('fīam fīās fiat fīāmus fīātis fīant'), impf: list('fierem fierēs fieret fierēmus fierētis fierent') },
+    subj: { pres: list('fīam fīās fīat fīāmus fīātis fīant'), impf: list('fierem fierēs fieret fierēmus fierētis fierent') },
   },
 };
 // Compounds conjugated as a prefix plus the simple verb (Level 2 vocabulary).

@@ -350,6 +350,42 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s210",
+  "chapter": 1,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et Cain agricola.",
+  "english": "And Cain was a farmer.",
+  "source": "Latin Vulgate, Genesis 4:2",
+  "grammarNotes": "Cain is a name. The verse has just said “Fuit autem Abel pāstor ovium” (“Abel was a shepherd”), and the same verb, “was,” is understood with these words.",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "Cain",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "agricola",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s9",
   "chapter": 2,
   "type": "Textbook Quote",
@@ -664,6 +700,44 @@ export const SENTENCES = [
     "person": 2,
     "num": "pl",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s211",
+  "chapter": 2,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Nōn sunt aquae.",
+  "english": "There is no water (literally, “there are no waters”).",
+  "source": "Latin Vulgate, Numbers 21:5",
+  "grammarNotes": "The Israelites complain to Moses in the desert.",
+  "tokens": [
+   {
+    "t": "Nōn",
+    "p": "adv"
+   },
+   {
+    "t": "sunt",
+    "p": "v",
+    "person": 3,
+    "num": "pl",
+    "role": [
+     "linking-verb",
+     "intransitive-verb"
+    ]
+   },
+   {
+    "t": "aquae",
+    "p": "n",
+    "case": "nom",
+    "num": "pl",
+    "gender": "f",
+    "role": "subject"
    },
    {
     "t": ".",
@@ -1093,6 +1167,41 @@ export const SENTENCES = [
     "person": 2,
     "num": "pl",
     "role": "intransitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s212",
+  "chapter": 3,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Nōn habeō virum.",
+  "english": "I do not have a husband.",
+  "source": "Latin Vulgate, John 4:17",
+  "grammarNotes": "The Samaritan woman answers Jesus at the well. A woman’s “vir” is her husband.",
+  "tokens": [
+   {
+    "t": "Nōn",
+    "p": "adv"
+   },
+   {
+    "t": "habeō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "virum",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
    },
    {
     "t": ".",
@@ -1574,6 +1683,42 @@ export const SENTENCES = [
     "person": 2,
     "num": "pl",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s213",
+  "chapter": 4,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Bona est terra.",
+  "english": "The land is good.",
+  "source": "Latin Vulgate, Deuteronomy 1:25",
+  "grammarNotes": "The scouts report on the land that God has promised to Israel.",
+  "tokens": [
+   {
+    "t": "Bona",
+    "p": "adj",
+    "agrees": 2
+   },
+   {
+    "t": "est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "role": "linking-verb"
+   },
+   {
+    "t": "terra",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject"
    },
    {
     "t": ".",
@@ -2075,6 +2220,49 @@ export const SENTENCES = [
     "person": 2,
     "num": "pl",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s214",
+  "chapter": 5,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Simeōn tenētur in vinculīs.",
+  "english": "Simeon is being held in chains.",
+  "source": "Latin Vulgate, Genesis 42:36",
+  "grammarNotes": "Simeōn is a name. Jacob speaks of his son, who has been left behind in Egypt.",
+  "tokens": [
+   {
+    "t": "Simeōn",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "tenētur",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "role": "passive-verb"
+   },
+   {
+    "t": "in",
+    "p": "prep"
+   },
+   {
+    "t": "vinculīs",
+    "p": "n",
+    "case": "abl",
+    "num": "pl",
+    "gender": "n",
+    "role": "object-of-prep"
    },
    {
     "t": ".",
@@ -2585,6 +2773,68 @@ export const SENTENCES = [
     "person": 2,
     "num": "pl",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s215",
+  "chapter": 6,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "In tenebrīs est, et in tenebrīs ambulat.",
+  "english": "He is in darkness, and he is walking in darkness.",
+  "source": "Latin Vulgate, 1 John 2:11",
+  "grammarNotes": "The subject comes just before in the verse: anyone who hates his brother.",
+  "tokens": [
+   {
+    "t": "In",
+    "p": "prep"
+   },
+   {
+    "t": "tenebrīs",
+    "p": "n",
+    "case": "abl",
+    "num": "pl",
+    "gender": "f",
+    "role": "object-of-prep"
+   },
+   {
+    "t": "est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "role": "linking-verb"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "in",
+    "p": "prep"
+   },
+   {
+    "t": "tenebrīs",
+    "p": "n",
+    "case": "abl",
+    "num": "pl",
+    "gender": "f",
+    "role": "object-of-prep"
+   },
+   {
+    "t": "ambulat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "role": "intransitive-verb"
    },
    {
     "t": ".",
@@ -3131,6 +3381,42 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s216",
+  "chapter": 7,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Soror mea est.",
+  "english": "She is my sister.",
+  "source": "Latin Vulgate, Genesis 20:2",
+  "grammarNotes": "Abraham says this about Sarah.",
+  "tokens": [
+   {
+    "t": "Soror",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject-complement"
+   },
+   {
+    "t": "mea",
+    "p": "adj",
+    "agrees": 0
+   },
+   {
+    "t": "est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "role": "linking-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s57",
   "chapter": 8,
   "type": "Textbook Quote",
@@ -3584,6 +3870,56 @@ export const SENTENCES = [
    },
    {
     "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s217",
+  "chapter": 8,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Tū es rēx Iūdaeōrum?",
+  "english": "Are you the king of the Jews?",
+  "source": "Latin Vulgate, Mark 15:2",
+  "grammarNotes": "Pontius Pilate asks Jesus this. Iūdaeī, Iūdaeōrum, m. pl. are the Jews.",
+  "tokens": [
+   {
+    "t": "Tū",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "es",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "role": "linking-verb"
+   },
+   {
+    "t": "rēx",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
+   },
+   {
+    "t": "Iūdaeōrum",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "gen",
+    "num": "pl",
+    "gender": "m",
+    "role": "possessive"
+   },
+   {
+    "t": "?",
     "p": "punct"
    }
   ]
@@ -4057,6 +4393,62 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s218",
+  "chapter": 9,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Tempus bellī, et tempus pācis.",
+  "english": "A time of war, and a time of peace.",
+  "source": "Latin Vulgate, Ecclesiastes 3:8",
+  "grammarNotes": "From the list that begins “All things have their season.” There is no verb: “there is” can be understood.",
+  "tokens": [
+   {
+    "t": "Tempus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "n",
+    "role": "subject"
+   },
+   {
+    "t": "bellī",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "n",
+    "role": "possessive"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "tempus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "n",
+    "role": "subject"
+   },
+   {
+    "t": "pācis",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "f",
+    "role": "possessive"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s73",
   "chapter": 10,
   "type": "Textbook Quote",
@@ -4515,6 +4907,56 @@ export const SENTENCES = [
    },
    {
     "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s219",
+  "chapter": 10,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Tū crēdis in Fīlium Deī?",
+  "english": "Do you believe in the Son of God?",
+  "source": "Latin Vulgate, John 9:35",
+  "grammarNotes": "Jesus asks the man born blind, whom he has healed.",
+  "tokens": [
+   {
+    "t": "Tū",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "crēdis",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "in",
+    "p": "prep"
+   },
+   {
+    "t": "Fīlium",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "object-of-prep"
+   },
+   {
+    "t": "Deī",
+    "p": "n",
+    "case": "gen",
+    "num": "sg",
+    "gender": "m",
+    "role": "possessive"
+   },
+   {
+    "t": "?",
     "p": "punct"
    }
   ]
@@ -4984,6 +5426,50 @@ export const SENTENCES = [
    },
    {
     "t": "?",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s220",
+  "chapter": 11,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et Deus erat Verbum.",
+  "english": "And the Word was God.",
+  "source": "Latin Vulgate, John 1:1",
+  "grammarNotes": "The end of the first verse of John’s Gospel. Verbum is the subject, as it is earlier in the verse.",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "Deus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
+   },
+   {
+    "t": "erat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "impf",
+    "role": "linking-verb"
+   },
+   {
+    "t": "Verbum",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "n",
+    "role": "subject"
+   },
+   {
+    "t": ".",
     "p": "punct"
    }
   ]
@@ -5464,6 +5950,77 @@ export const SENTENCES = [
     "num": "pl",
     "tense": "pres",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s221",
+  "chapter": 12,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Pācem relinquō vōbīs, pācem meam dō vōbīs.",
+  "english": "I leave peace to you all; I give my peace to you all.",
+  "source": "Latin Vulgate, John 14:27",
+  "grammarNotes": "Jesus speaks to the apostles at the Last Supper.",
+  "tokens": [
+   {
+    "t": "Pācem",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "f",
+    "role": "direct-object"
+   },
+   {
+    "t": "relinquō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "vōbīs",
+    "p": "pn",
+    "case": "dat",
+    "num": "pl",
+    "role": "indirect-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "pācem",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "f",
+    "role": "direct-object"
+   },
+   {
+    "t": "meam",
+    "p": "adj",
+    "agrees": 4
+   },
+   {
+    "t": "dō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "vōbīs",
+    "p": "pn",
+    "case": "dat",
+    "num": "pl",
+    "role": "indirect-object"
    },
    {
     "t": ".",
@@ -6049,6 +6606,103 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s222",
+  "chapter": 13,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Nōlī vincī ā malō, sed vince in bonō malum.",
+  "english": "Do not be conquered by evil, but conquer evil with good.",
+  "source": "Latin Vulgate, Romans 12:21",
+  "grammarNotes": "St. Paul’s advice to the Christians of Rome. “In bonō” says what to conquer with. The adjectives malus and bonus are used as neuter nouns here.",
+  "tokens": [
+   {
+    "t": "Nōlī",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "tense": "imper",
+    "role": "main-verb-complementary-infinitive"
+   },
+   {
+    "t": "vincī",
+    "p": "vinf",
+    "tense": "pres",
+    "voice": "pass",
+    "role": "complementary-infinitive"
+   },
+   {
+    "t": "ā",
+    "p": "prep"
+   },
+   {
+    "t": "malō",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "abl",
+    "num": "sg",
+    "gender": "n",
+    "role": [
+     "abl-agent",
+     "object-of-prep"
+    ]
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "sed",
+    "p": "conj"
+   },
+   {
+    "t": "vince",
+    "p": "v",
+    "person": 2,
+    "num": "sg",
+    "tense": "imper",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "in",
+    "p": "prep"
+   },
+   {
+    "t": "bonō",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "abl",
+    "num": "sg",
+    "gender": "n",
+    "role": [
+     "object-of-prep",
+     "abl-instrument"
+    ]
+   },
+   {
+    "t": "malum",
+    "p": "n",
+    "pos": [
+     "n",
+     "adj"
+    ],
+    "case": "acc",
+    "num": "sg",
+    "gender": "n",
+    "role": "direct-object"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s105",
   "chapter": 14,
   "type": "Original Composition",
@@ -6624,6 +7278,120 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s223",
+  "chapter": 14,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Quī habet Fīlium, habet vītam: quī nōn habet Fīlium, vītam nōn habet.",
+  "english": "He who has the Son has life; he who does not have the Son does not have life.",
+  "source": "Latin Vulgate, 1 John 5:12",
+  "grammarNotes": "A whole verse. “He” is understood with each “quī.”",
+  "tokens": [
+   {
+    "t": "Quī",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "habet",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "Fīlium",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "habet",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "vītam",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "f",
+    "role": "direct-object"
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "quī",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "nōn",
+    "p": "adv"
+   },
+   {
+    "t": "habet",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "Fīlium",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "direct-object"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "vītam",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "f",
+    "role": "direct-object"
+   },
+   {
+    "t": "nōn",
+    "p": "adv"
+   },
+   {
+    "t": "habet",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s113",
   "chapter": 15,
   "type": "Original Composition",
@@ -7069,6 +7837,66 @@ export const SENTENCES = [
     "num": "pl",
     "tense": "pres",
     "role": "transitive-verb"
+   },
+   {
+    "t": "?",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s224",
+  "chapter": 15,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Vōs autem, quem mē esse dīcitis?",
+  "english": "But who do you all say that I am?",
+  "source": "Latin Vulgate, Matthew 16:15",
+  "grammarNotes": "Jesus asks his disciples; Peter answers for them.",
+  "tokens": [
+   {
+    "t": "Vōs",
+    "p": "pn",
+    "case": "nom",
+    "num": "pl",
+    "role": "subject"
+   },
+   {
+    "t": "autem",
+    "p": "conj"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "quem",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "subject-complement"
+   },
+   {
+    "t": "mē",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "esse",
+    "p": "vinf",
+    "tense": "pres",
+    "voice": "act",
+    "role": "indirect-statement"
+   },
+   {
+    "t": "dīcitis",
+    "p": "v",
+    "person": 2,
+    "num": "pl",
+    "tense": "pres",
+    "role": "head-verb"
    },
    {
     "t": "?",
@@ -7578,6 +8406,91 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s225",
+  "chapter": 16,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Dīxit Deus ad Mōysēn: Ego sum quī sum.",
+  "english": "God said to Moses, “I am who I am.”",
+  "source": "Latin Vulgate, Exodus 3:14",
+  "grammarNotes": "God speaks from the burning bush. Mōysēs, acc. Mōysēn, m. is Moses.",
+  "tokens": [
+   {
+    "t": "Dīxit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "perf",
+    "role": [
+     "transitive-verb",
+     "intransitive-verb",
+     "head-verb"
+    ]
+   },
+   {
+    "t": "Deus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "ad",
+    "p": "prep"
+   },
+   {
+    "t": "Mōysēn",
+    "p": "n",
+    "case": "acc",
+    "num": "sg",
+    "gender": "m",
+    "role": "object-of-prep"
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "Ego",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "sum",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "role": "linking-verb"
+   },
+   {
+    "t": "quī",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": [
+     "subject",
+     "subject-complement"
+    ]
+   },
+   {
+    "t": "sum",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "role": "linking-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s129",
   "chapter": 17,
   "type": "Original Composition",
@@ -8079,6 +8992,64 @@ export const SENTENCES = [
     "num": "pl",
     "tense": "plup",
     "role": "linking-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s226",
+  "chapter": 17,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Dīxerat autem Iēsūs dē morte ēius.",
+  "english": "But Jesus had spoken about his death.",
+  "source": "Latin Vulgate, John 11:13",
+  "grammarNotes": "Iēsūs is Jesus. He has said that Lazarus is “asleep,” and the disciples misunderstand; “ēius” means Lazarus.",
+  "tokens": [
+   {
+    "t": "Dīxerat",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "plup",
+    "role": [
+     "intransitive-verb",
+     "transitive-verb"
+    ]
+   },
+   {
+    "t": "autem",
+    "p": "conj"
+   },
+   {
+    "t": "Iēsūs",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject"
+   },
+   {
+    "t": "dē",
+    "p": "prep"
+   },
+   {
+    "t": "morte",
+    "p": "n",
+    "case": "abl",
+    "num": "sg",
+    "gender": "f",
+    "role": "object-of-prep"
+   },
+   {
+    "t": "ēius",
+    "p": "pn",
+    "case": "gen",
+    "num": "sg",
+    "role": "possessive"
    },
    {
     "t": ".",
@@ -8669,6 +9640,68 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s227",
+  "chapter": 18,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Sī vēnerit ad mē, nōn vidēbō eum.",
+  "english": "If he comes (literally, “will have come”) to me, I will not see him.",
+  "source": "Latin Vulgate, Job 9:11",
+  "grammarNotes": "Job speaks about God.",
+  "tokens": [
+   {
+    "t": "Sī",
+    "p": "conj"
+   },
+   {
+    "t": "vēnerit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "futperf",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "ad",
+    "p": "prep"
+   },
+   {
+    "t": "mē",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "object-of-prep"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "nōn",
+    "p": "adv"
+   },
+   {
+    "t": "vidēbō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "fut",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "eum",
+    "p": "pn",
+    "case": "acc",
+    "num": "sg",
+    "role": "direct-object"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s145",
   "chapter": 19,
   "type": "Original Composition",
@@ -9212,6 +10245,77 @@ export const SENTENCES = [
   ]
  },
  {
+  "id": "s228",
+  "chapter": 19,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et Verbum carō factum est, et habitāvit in nōbīs.",
+  "english": "And the Word was made flesh, and lived among us.",
+  "source": "Latin Vulgate, John 1:14",
+  "grammarNotes": "From the beginning of John’s Gospel. With a plural, “in” can mean “among.”",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "Verbum",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "n",
+    "role": "subject"
+   },
+   {
+    "t": "carō",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject-complement"
+   },
+   {
+    "t": "factum est",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "perf",
+    "role": "passive-verb"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "habitāvit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "perf",
+    "role": "intransitive-verb"
+   },
+   {
+    "t": "in",
+    "p": "prep"
+   },
+   {
+    "t": "nōbīs",
+    "p": "pn",
+    "case": "abl",
+    "num": "pl",
+    "role": "object-of-prep"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
   "id": "s153",
   "chapter": 20,
   "type": "Original Composition",
@@ -9737,6 +10841,108 @@ export const SENTENCES = [
     "num": "pl",
     "tense": "perf",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s229",
+  "chapter": 20,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Et dīcit eīs: Pāx vōbīs: ego sum, nōlīte timēre.",
+  "english": "And he says to them, “Peace to you all; it is I (literally, ‘I am’); do not be afraid.”",
+  "source": "Latin Vulgate, Luke 24:36",
+  "grammarNotes": "The risen Jesus stands among his disciples. With “pāx vōbīs” a verb such as “be” is understood.",
+  "tokens": [
+   {
+    "t": "Et",
+    "p": "conj"
+   },
+   {
+    "t": "dīcit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "pres",
+    "role": [
+     "transitive-verb",
+     "head-verb",
+     "intransitive-verb"
+    ]
+   },
+   {
+    "t": "eīs",
+    "p": "pn",
+    "case": "dat",
+    "num": "pl",
+    "role": "indirect-object"
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "Pāx",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "f",
+    "role": "subject"
+   },
+   {
+    "t": "vōbīs",
+    "p": "pn",
+    "case": "dat",
+    "num": "pl",
+    "role": [
+     "indirect-object",
+     "dat-possession"
+    ]
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "ego",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": [
+     "subject",
+     "subject-complement"
+    ]
+   },
+   {
+    "t": "sum",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "pres",
+    "role": "linking-verb"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "nōlīte",
+    "p": "v",
+    "person": 2,
+    "num": "pl",
+    "tense": "imper",
+    "role": "main-verb-complementary-infinitive"
+   },
+   {
+    "t": "timēre",
+    "p": "vinf",
+    "tense": "pres",
+    "voice": "act",
+    "role": "complementary-infinitive"
    },
    {
     "t": ".",
@@ -10283,6 +11489,134 @@ export const SENTENCES = [
     "num": "pl",
     "tense": "pres",
     "role": "transitive-verb"
+   },
+   {
+    "t": ".",
+    "p": "punct"
+   }
+  ]
+ },
+ {
+  "id": "s230",
+  "chapter": 21,
+  "type": "Vulgate",
+  "bonus": true,
+  "latin": "Quī vīcerit, possidēbit haec: et erō illī Deus, et ille erit mihi fīlius.",
+  "english": "He who conquers (literally, “will have conquered”) will possess these things, and I will be God to him, and he will be a son to me.",
+  "source": "Latin Vulgate, Revelation 21:7",
+  "grammarNotes": "A whole verse, from the vision of the new heaven and the new earth.",
+  "tokens": [
+   {
+    "t": "Quī",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "vīcerit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "futperf",
+    "role": [
+     "intransitive-verb",
+     "transitive-verb"
+    ]
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "possidēbit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "fut",
+    "role": "transitive-verb"
+   },
+   {
+    "t": "haec",
+    "p": "pn",
+    "case": "acc",
+    "num": "pl",
+    "role": "direct-object"
+   },
+   {
+    "t": ":",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "erō",
+    "p": "v",
+    "person": 1,
+    "num": "sg",
+    "tense": "fut",
+    "role": "linking-verb"
+   },
+   {
+    "t": "illī",
+    "p": "pn",
+    "case": "dat",
+    "num": "sg",
+    "role": [
+     "dat-possession",
+     "indirect-object"
+    ]
+   },
+   {
+    "t": "Deus",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
+   },
+   {
+    "t": ",",
+    "p": "punct"
+   },
+   {
+    "t": "et",
+    "p": "conj"
+   },
+   {
+    "t": "ille",
+    "p": "pn",
+    "case": "nom",
+    "num": "sg",
+    "role": "subject"
+   },
+   {
+    "t": "erit",
+    "p": "v",
+    "person": 3,
+    "num": "sg",
+    "tense": "fut",
+    "role": "linking-verb"
+   },
+   {
+    "t": "mihi",
+    "p": "pn",
+    "case": "dat",
+    "num": "sg",
+    "role": [
+     "dat-possession",
+     "indirect-object"
+    ]
+   },
+   {
+    "t": "fīlius",
+    "p": "n",
+    "case": "nom",
+    "num": "sg",
+    "gender": "m",
+    "role": "subject-complement"
    },
    {
     "t": ".",

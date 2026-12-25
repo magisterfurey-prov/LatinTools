@@ -123,7 +123,7 @@ function saveProgress(p) {
 
 const listIntro = document.getElementById('listIntro');
 if (BOOK.id === 2) {
-  listIntro.textContent = 'Pick a sentence. Each noun, pronoun, adjective, verb and infinitive starts with just a part-of-speech menu: choose its part of speech, and when you choose correctly the rest of its menus appear. Above nouns and pronouns, set case / number / gender; above verbs, set person / number / tense / mood; above infinitives, set tense / voice. Below each word, choose how it’s used in the sentence — for a subjunctive verb, choose why it is subjunctive (purpose clause, indirect question, …); for adjectives, choose which noun it agrees with, and for relative pronouns, the noun they refer to.';
+  listIntro.textContent = 'Pick a sentence. Each noun, pronoun, adjective, verb and infinitive starts with just a part-of-speech menu: choose its part of speech, and when you choose correctly the rest of its menus appear. Above nouns and pronouns, set case / number / gender; above verbs, set person / number / tense / mood; above infinitives, set tense / voice. Below each word, choose how it’s used in the sentence — for a subjunctive verb, choose why it is subjunctive (purpose clause, indirect question, …); for adjectives, choose which noun it agrees with, and for relative pronouns, the noun they refer to. The last sentence of each chapter, marked ★ Bonus, comes from the Latin Vulgate, the Church’s Latin Bible.';
 }
 const INTROS = {
   analysis: listIntro.textContent,
@@ -209,8 +209,8 @@ function renderSentenceList() {
     const done = progress[s.id];
     item.innerHTML = `
       <div>
-        <span class="sentence-number">${(latin ? COMPOSE_NUMBERS : NUMBERS).get(s.id)}.</span>
-        <span class="pill">Ch. ${s.chapter}</span>
+        <span class="sentence-number">${s.bonus ? '★' : `${(latin ? COMPOSE_NUMBERS : NUMBERS).get(s.id)}.`}</span>
+        <span class="pill">Ch. ${s.chapter}${s.bonus ? ' Bonus' : ''}</span>
         <span class="${latin ? 'english' : 'latin'}">&nbsp;${escapeHtml(latin ? s.english : s.latin)}</span>
       </div>
       <div class="status ${done ? 'done' : ''}">${done ? '✓ Done' : ''}</div>
@@ -252,10 +252,14 @@ function applyPos(wordEl, token) {
   return right;
 }
 
+// The words an adjective can agree with (or a relative pronoun refer to): the sentence's nouns, and its pronouns
+// too where the answer is one of them ("omnibus vōbīs").
 function nounOptionsHTML(tokens) {
+  const isPronoun = i => i !== null && i !== undefined && tokens[i].p === 'pn';
+  const withPronouns = tokens.some(t => isPronoun(t.agrees) || isPronoun(t.antecedent));
   return tokens
     .map((t, i) => ({ t, i }))
-    .filter(x => x.t.p === 'n')
+    .filter(x => x.t.p === 'n' || (withPronouns && x.t.p === 'pn'))
     .map(x => `<option value="${x.i}">${escapeHtml(x.t.t)}</option>`).join('');
 }
 
@@ -365,12 +369,17 @@ function openSentence(id) {
   const sourceLine = sentence.type === 'Textbook Quote'
     ? `<div class="legend">Textbook quote — ${escapeHtml(sentence.source)}</div>`
     : '';
+  // A bonus verse says where it comes from and what is going on before the student starts.
+  const bonusLine = sentence.bonus
+    ? `<p class="legend bonus-note"><strong>${escapeHtml(sentence.source)}.</strong> ${escapeHtml(sentence.grammarNotes)}</p>`
+    : '';
   // Level 1 (Chapters 1-21) has accepted translations to check the typed one against; every other
   // sentence is "check your own" with the model translation.
   const checkable = hasAnswers(sentence.id);
 
   analysisArea.innerHTML = `
-    <p class="pill">Chapter ${sentence.chapter} · Sentence ${NUMBERS.get(sentence.id)}</p>
+    <p class="pill">Chapter ${sentence.chapter} · ${sentence.bonus ? '★ Bonus verse' : `Sentence ${NUMBERS.get(sentence.id)}`}</p>
+    ${bonusLine}
     <div class="analysis-sentence">${wordsHTML}</div>
 
     <div class="translation-box">

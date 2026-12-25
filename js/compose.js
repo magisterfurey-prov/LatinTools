@@ -38,7 +38,8 @@ function problems(result) {
   return lines.concat(result.hints);
 }
 
-export function renderComposition(area, sentence, { number, onNext = null }) {
+// `onNext` opens the next sentence; `onCorrect` is told each time an answer is accepted.
+export function renderComposition(area, sentence, { number, onNext = null, onCorrect = null }) {
   loadMatcher();   // the word lists are ready by the time the first answer is checked
   area.innerHTML = `
     <p class="pill">Chapter ${sentence.chapter} · Sentence ${number}</p>
@@ -98,6 +99,7 @@ export function renderComposition(area, sentence, { number, onNext = null }) {
       verdict.className = 'translation-verdict matched';
       verdict.textContent = 'Optime!';
       markComposed(sentence.id);
+      if (onCorrect) onCorrect();
       return;
     }
     verdict.className = 'translation-verdict missed';
